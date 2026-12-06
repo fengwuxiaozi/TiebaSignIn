@@ -20,7 +20,17 @@ jobs:
 
       - name: Install dependencies
         run: pip install requests
-
+        
+      - name: Debug secrets
+        env:
+          BDUSS: ${{ secrets.BDUSS }}
+          WECHAT_WEBHOOK_KEY: ${{ secrets.WECHAT_WEBHOOK_KEY }}
+        run: |
+          echo "BDUSS 长度: ${#BDUSS}"
+          echo "BDUSS 前4位: ${BDUSS:0:4}"
+          echo "BDUSS 后4位: ${BDUSS:${#BDUSS}-4}"
+          echo "webhook 长度: ${#WECHAT_WEBHOOK_KEY}"
+          
       - name: Run sign-in
         env:
           BDUSS: ${{ secrets.BDUSS }}
